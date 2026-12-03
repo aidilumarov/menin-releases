@@ -14,10 +14,13 @@ export function detectPlatform({ userAgent = '', maxTouchPoints = 0 } = {}) {
     return 'unknown';
 }
 
-/** The release files people can download, by platform. */
+/** Set to true once the Google Play listing is publicly visible; the page cannot find that out itself. */
+export const playListed = false;
+export const playUrl = 'https://play.google.com/store/apps/details?id=app.menin.client';
+
+/** The release files people can download here, by platform. Android comes from Google Play. */
 export const downloads = {
     windows: /^Menin-[\d.]+-windows-x64\.zip$/,
-    android: /^Menin-[\d.]+-android-signed\.apk$/,
 };
 
 export function findAsset(release, platform) {

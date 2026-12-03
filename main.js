@@ -1,4 +1,4 @@
-import { detectPlatform, downloads, findAsset } from './platform.js';
+import { detectPlatform, downloads, findAsset, playListed, playUrl } from './platform.js';
 
 const repository = 'aidilumarov/menin-releases';
 const names = { windows: 'Windows', android: 'Android', mac: 'macOS', ipad: 'iPad', iphone: 'iPhone', linux: 'Linux', chromeos: 'ChromeOS' };
@@ -14,10 +14,22 @@ const platform = detectPlatform(navigator);
 const primary = document.getElementById('primary');
 const note = document.getElementById('primary-note');
 
+document.querySelector(`[data-platform="${platform}"]`)?.classList.add('yours');
+
+if (playListed) {
+    const link = document.querySelector('[data-platform="android"] a.get');
+    link.href = playUrl;
+    link.removeAttribute('aria-disabled');
+    link.textContent = 'Get it on Google Play';
+}
+
 // Say what we can before the network answers.
 if (platform in downloads) {
     primary.textContent = `Download for ${names[platform]}`;
-    document.querySelector(`[data-platform="${platform}"]`).classList.add('yours');
+} else if (platform === 'android') {
+    primary.textContent = playListed ? 'Get it on Google Play' : 'See all downloads';
+    if (playListed) primary.href = playUrl;
+    else note.textContent = 'Menin is not on Google Play yet.';
 } else if (platform in unavailable) {
     primary.textContent = 'See all downloads';
     note.textContent = `${unavailable[platform]} Menin runs on Windows and Android.`;
