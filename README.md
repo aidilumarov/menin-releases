@@ -1,2 +1,0 @@
-# menin-releases
-Menin downloads

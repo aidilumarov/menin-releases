@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://api.github.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+    <title>Menin: a private, encrypted second brain</title>
+    <meta name="description" content="Notes, tasks and the areas of your life in one encrypted vault that syncs directly between your devices. For Windows and Android.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="main.js"></script>
+</head>
+<body>
+    <header class="wrap top">
+        <a class="brand" href="./"><img src="favicon.svg" alt="" width="28" height="28">Menin</a>
+        <a href="#download">Download</a>
+    </header>
+
+    <main>
+        <section class="wrap hero">
+            <h1>A private, encrypted second brain for your whole life.</h1>
+            <p class="lead">Areas of life, notes, tasks and habits in plain markdown, inside one encrypted vault. No server and no account.</p>
+            <p><a id="primary" class="button" href="#download">Download Menin</a></p>
+            <p id="primary-note" class="muted" role="status"></p>
+        </section>
+
+        <figure class="wrap shot">
+            <picture>
+                <source media="(max-width: 600px)" srcset="img/cockpit-phone-light.png">
+                <source media="(prefers-color-scheme: dark)" srcset="img/cockpit-desktop-dark.png">
+                <img src="img/cockpit-desktop-light.png" alt="The Menin cockpit: how each area of life is going and what to do today">
+            </picture>
+        </figure>
+
+        <section class="wrap features">
+            <div><h2>Know what needs you</h2><p>Every area gets an explainable health score from overdue tasks, open issues, habits and reviews. Neglected areas surface by themselves.</p></div>
+            <div><h2>Encrypted at rest</h2><p>Your notes live in one encrypted vault with a recovery key. Export plain markdown or an encrypted backup whenever you like.</p></div>
+            <div><h2>Syncs device to device</h2><p>Your devices talk to each other over an end-to-end encrypted channel. Concurrent edits merge, and history is kept.</p></div>
+            <div><h2>Works with Claude</h2><p>A built-in MCP server on the desktop lets Claude brief you, capture notes and tick tasks, when you switch it on.</p></div>
+        </section>
+
+        <section class="wrap" id="download">
+            <h2>Download</h2>
+            <div class="cards">
+                <article class="card" data-platform="windows">
+                    <h3>Windows <span class="badge">Your device</span></h3>
+                    <p class="muted meta">Windows 10 or 11, 64-bit</p>
+                    <a class="button get" href="https://github.com/aidilumarov/menin-releases/releases/latest">Get the zip</a>
+                    <ol>
+                        <li>Extract the zip.</li>
+                        <li>Open the <b>Menin</b> folder and double-click <b>install.cmd</b>. No administrator rights are needed.</li>
+                        <li>The app is not code-signed yet, so Windows may warn you. Choose <b>More info</b>, then <b>Run anyway</b>.</li>
+                    </ol>
+                </article>
+                <article class="card" data-platform="android">
+                    <h3>Android <span class="badge">Your device</span></h3>
+                    <p class="muted meta">Android 7 or newer</p>
+                    <a class="button get" href="https://github.com/aidilumarov/menin-releases/releases/latest">Get the APK</a>
+                    <ol>
+                        <li>Open the downloaded APK.</li>
+                        <li>When asked, allow your browser or files app to install apps.</li>
+                    </ol>
+                </article>
+                <article class="card">
+                    <h3>macOS and iPad</h3>
+                    <p class="muted">Not available as a download yet.</p>
+                </article>
+            </div>
+            <p class="muted">Once installed, Menin tells you about new versions and updates from inside the app. Checksums are listed with <a href="https://github.com/aidilumarov/menin-releases/releases">every release</a>.</p>
+            <p class="muted">Menin has not had an external security audit. Keep encrypted backups and your recovery key somewhere safe: if you lose both your passphrase and recovery key, your data cannot be recovered.</p>
+        </section>
+
+        <figure class="wrap shot">
+            <img src="img/notes-editor.png" alt="The Menin note editor" loading="lazy">
+        </figure>
+    </main>
+
+    <footer class="wrap muted">
+        <p>Menin. Fonts: Inter and Source Serif 4 (<a href="fonts/OFL-Inter.txt">SIL OFL</a>, <a href="fonts/OFL-SourceSerif4.txt">SIL OFL</a>).</p>
+    </footer>
+</body>
+</html>

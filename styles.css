@@ -1,0 +1,50 @@
+/* The app's "Ink" palette: ink on paper, one voice of colour. */
+@font-face { font-family: Inter; font-weight: 100 900; font-display: swap; src: url("fonts/inter-latin-wght-normal.woff2") format("woff2-variations"); }
+@font-face { font-family: "Source Serif 4"; font-weight: 200 900; font-display: swap; src: url("fonts/source-serif-4-latin-wght-normal.woff2") format("woff2-variations"); }
+
+:root {
+    color-scheme: light dark;
+    --paper: #F4F2ED; --surface: #FBFAF7; --rule: #DDD9CF; --ink: #191815; --ink-2: #4A4740;
+    --accent: #3340A0; --on-accent: #FFFFFF;
+}
+@media (prefers-color-scheme: dark) {
+    :root { --paper: #121211; --surface: #1A1917; --rule: #2B2A27; --ink: #ECE9E2; --ink-2: #B9B5AB; --accent: #A9B2FF; --on-accent: #11132C; }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 Inter, system-ui, "Segoe UI", Roboto, sans-serif; }
+.wrap { max-width: 1040px; margin-inline: auto; padding-inline: 20px; }
+a { color: var(--accent); }
+h1, h2 { font-family: "Source Serif 4", Georgia, serif; font-weight: 500; line-height: 1.2; letter-spacing: -.015em; }
+h1 { font-size: clamp(32px, 6vw, 54px); margin: 0 auto 16px; max-width: 18ch; }
+h2 { font-size: 26px; margin: 0 0 12px; }
+h3 { font-size: 17px; margin: 0; }
+.muted { color: var(--ink-2); font-size: 14px; }
+
+.top { display: flex; justify-content: space-between; align-items: center; padding-block: 18px; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 650; }
+
+.hero { text-align: center; padding-block: 48px 24px; }
+.lead { font-size: 18px; color: var(--ink-2); max-width: 56ch; margin: 0 auto 26px; }
+.button { display: inline-block; background: var(--accent); color: var(--on-accent); text-decoration: none; font-weight: 600; padding: 12px 22px; border-radius: 6px; }
+.button:hover { filter: brightness(1.08); }
+.button[aria-disabled="true"] { background: var(--rule); color: var(--ink-2); filter: none; }
+
+.shot { margin-block: 24px 56px; }
+.shot img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 10px; }
+@media (max-width: 600px) { .shot picture img { max-width: 320px; margin-inline: auto; } }
+
+.features { display: grid; gap: 28px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-bottom: 64px; }
+.features h2 { font-size: 20px; margin-bottom: 6px; }
+.features p { margin: 0; color: var(--ink-2); font-size: 15px; }
+
+.cards { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.card { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 20px; }
+.card.yours { border: 2px solid var(--accent); padding: 19px; }
+.card ol { padding-left: 20px; margin: 16px 0 0; font-size: 14px; color: var(--ink-2); }
+.badge { display: none; font-size: 12px; font-weight: 600; color: var(--accent); margin-left: 8px; }
+.card.yours .badge { display: inline; }
+
+#download { scroll-margin-top: 16px; margin-bottom: 40px; }
+footer { padding-block: 24px 40px; border-top: 1px solid var(--rule); }
