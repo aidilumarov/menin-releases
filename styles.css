@@ -47,4 +47,10 @@ h3 { font-size: 17px; margin: 0; }
 .card.yours .badge { display: inline; }
 
 #download { scroll-margin-top: 16px; margin-bottom: 40px; }
+.prose { max-width: 760px; padding-block: 24px 40px; }
+.prose h1 { margin: 0 0 8px; font-size: clamp(30px, 5vw, 42px); }
+.prose h2 { font-size: 21px; margin: 32px 0 8px; }
+.prose li { margin-bottom: 8px; }
+.prose code { overflow-wrap: anywhere; }
+
 footer { padding-block: 24px 40px; border-top: 1px solid var(--rule); }
