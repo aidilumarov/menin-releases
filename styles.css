@@ -41,7 +41,16 @@ h3 { font-size: 17px; margin: 0; }
 .cards { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
 .card { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 20px; }
 .card.yours { border: 2px solid var(--accent); padding: 19px; }
+.card { min-width: 0; }
 .card ol { padding-left: 20px; margin: 16px 0 0; font-size: 14px; color: var(--ink-2); }
+/* Checksums and fingerprints are long unbroken strings: set them as a tidy block that wraps inside the card. */
+.card .hash, .card .cert { margin: 16px 0 0; font-size: 13px; }
+.card .hash code, .card .cert code.fp {
+    display: block; margin: 4px 0 10px; padding: 8px 10px; border-radius: 6px;
+    background: rgba(127, 127, 127, 0.12); border: 1px solid var(--rule);
+    font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; word-break: break-all;
+}
+.card .cert code { overflow-wrap: anywhere; }
 .badge { display: none; font-size: 12px; font-weight: 600; color: var(--accent); margin-left: 8px; }
 .card.yours .badge { display: inline; }
 
