@@ -18,11 +18,24 @@ export function detectPlatform({ userAgent = '', maxTouchPoints = 0 } = {}) {
 export const playListed = false;
 export const playUrl = 'https://play.google.com/store/apps/details?id=app.menin.client';
 
-/** The release files people can download here, by platform. Android comes from Google Play. */
+/** The release files people can download here, by platform. Android is the signed APK; Google Play is an alternative. */
 export const downloads = {
     // The zip is how 0.2.0 shipped; later releases have the installer.
     windows: /^Menin-[\d.]+-windows-x64(-setup\.exe|\.zip)$/,
+    android: /^Menin-[\d.]+-android-signed\.apk$/,
 };
+
+/** The SHA-256 GitHub computed for an uploaded file ("sha256:<hex>"), or null when it gives none. */
+export function assetSha256(asset) {
+    const match = /^sha256:([0-9a-f]{64})$/i.exec(asset?.digest ?? '');
+    return match ? match[1].toLowerCase() : null;
+}
+
+/** The Android signing certificate fingerprint the release notes carry, or null. */
+export function signingCertSha256(release) {
+    const match = /Android signing certificate SHA-256:\s*`?((?:[0-9A-F]{2}:){31}[0-9A-F]{2})`?/i.exec(release?.body ?? '');
+    return match ? match[1].toUpperCase() : null;
+}
 
 export function findAsset(release, platform) {
     const pattern = downloads[platform];

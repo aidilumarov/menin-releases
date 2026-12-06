@@ -46,6 +46,7 @@
                     <h3>Windows <span class="badge">Your device</span></h3>
                     <p class="muted meta">Windows 10 or 11, 64-bit</p>
                     <a class="button get" href="https://github.com/aidilumarov/menin-releases/releases/latest">Download</a>
+                    <p class="muted hash" hidden>SHA-256: <code></code></p>
                     <ol>
                         <li>Run the downloaded setup. No administrator rights are needed.</li>
                         <li>Menin is not code-signed yet, so your browser or Windows may warn you. In Windows, choose <b>More info</b>, then <b>Run anyway</b>.</li>
@@ -55,15 +56,21 @@
                 <article class="card" data-platform="android">
                     <h3>Android <span class="badge">Your device</span></h3>
                     <p class="muted meta">Android 7 or newer</p>
-                    <a class="button get" aria-disabled="true">Coming to Google Play</a>
-                    <p class="muted">Installed and kept up to date by Google Play.</p>
+                    <a class="button get" href="https://github.com/aidilumarov/menin-releases/releases/latest">Download APK</a>
+                    <p class="muted hash" hidden>SHA-256: <code></code></p>
+                    <p class="muted cert" hidden>Signing certificate SHA-256: <code></code><br>Check it with <code>apksigner verify --print-certs Menin.apk</code> (Android SDK build-tools) before installing.</p>
+                    <ol>
+                        <li>Open the downloaded file. Android may ask you to allow installs from your browser or file manager: allow it for this one install.</li>
+                        <li>Choose <b>Install</b>. An APK does not update itself: download the new one to update.</li>
+                    </ol>
+                    <p class="muted play" hidden>Prefer automatic updates? <a href="https://play.google.com/store/apps/details?id=app.menin.client">Get it on Google Play</a>. Keep to one source: the two are signed with different keys, so switching means uninstalling first.</p>
                 </article>
                 <article class="card">
                     <h3>macOS and iPad</h3>
                     <p class="muted">Not available as a download yet.</p>
                 </article>
             </div>
-            <p class="muted">On Windows, Menin tells you about new versions and updates from inside the app. Checksums are listed with <a href="https://github.com/aidilumarov/menin-releases/releases">every release</a>.</p>
+            <p class="muted">On Windows, Menin tells you about new versions and updates from inside the app. Checksums are listed with <a href="https://github.com/aidilumarov/menin-releases/releases">every release</a>. To check a download, compare its SHA-256 with the one above: <code>Get-FileHash file</code> in Windows PowerShell, or <code>sha256sum file</code> on Linux and Android (Termux).</p>
             <p class="muted">Menin has not had an external security audit. Keep encrypted backups and your recovery key somewhere safe: if you lose both your passphrase and recovery key, your data cannot be recovered.</p>
         </section>
 

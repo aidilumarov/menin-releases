@@ -1,4 +1,4 @@
-import { detectPlatform, downloads, findAsset, playListed, playUrl } from './platform.js';
+import { assetSha256, detectPlatform, downloads, findAsset, playListed, playUrl, signingCertSha256 } from './platform.js';
 
 const repository = 'aidilumarov/menin-releases';
 const names = { windows: 'Windows', android: 'Android', mac: 'macOS', ipad: 'iPad', iphone: 'iPhone', linux: 'Linux', chromeos: 'ChromeOS' };
@@ -17,19 +17,14 @@ const note = document.getElementById('primary-note');
 document.querySelector(`[data-platform="${platform}"]`)?.classList.add('yours');
 
 if (playListed) {
-    const link = document.querySelector('[data-platform="android"] a.get');
-    link.href = playUrl;
-    link.removeAttribute('aria-disabled');
-    link.textContent = 'Get it on Google Play';
+    const play = document.querySelector('[data-platform="android"] .play');
+    play.querySelector('a').href = playUrl;
+    play.hidden = false;
 }
 
 // Say what we can before the network answers.
 if (platform in downloads) {
     primary.textContent = `Download for ${names[platform]}`;
-} else if (platform === 'android') {
-    primary.textContent = playListed ? 'Get it on Google Play' : 'See all downloads';
-    if (playListed) primary.href = playUrl;
-    else note.textContent = 'Menin is not on Google Play yet.';
 } else if (platform in unavailable) {
     primary.textContent = 'See all downloads';
     note.textContent = `${unavailable[platform]} Menin runs on Windows and Android.`;
@@ -60,10 +55,22 @@ try {
         }
         link.href = asset.browser_download_url;
         card.querySelector('.meta').textContent = `Version ${version}, ${megabytes(asset.size)}`;
+        const sha = assetSha256(asset);
+        const hash = card.querySelector('.hash');
+        if (sha && hash) {
+            hash.querySelector('code').textContent = sha;
+            hash.hidden = false;
+        }
         if (key === platform) {
             primary.href = asset.browser_download_url;
             note.textContent = `Version ${version}, ${megabytes(asset.size)}. Free.`;
         }
+    }
+    const cert = signingCertSha256(release);
+    const certBox = document.querySelector('[data-platform="android"] .cert');
+    if (cert && findAsset(release, 'android') && certBox) {
+        certBox.querySelector('code').textContent = cert;
+        certBox.hidden = false;
     }
     if (platform in downloads && !findAsset(release, platform)) {
         primary.textContent = 'See all downloads';
