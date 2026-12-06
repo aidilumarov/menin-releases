@@ -17,7 +17,7 @@
 
     <main class="wrap prose">
         <h1>Privacy policy</h1>
-        <p class="muted">For the Menin app (Android, package <code>app.menin.client</code>, and Windows) and this website. Effective 4 December 2026.</p>
+        <p class="muted">For the Menin app (Android, package <code>app.menin.client</code>, and Windows) and this website. Effective 6 December 2026.</p>
 
         <h2>In short</h2>
         <p>The developer of Menin does not collect, receive, sell or share your personal data. Menin has no account, no server of its own, no advertising, no analytics and no crash reporting. What you write stays on your devices unless you send it somewhere yourself.</p>
@@ -28,14 +28,16 @@
             <li><strong>Device name and sync details.</strong> A name for each of your devices and the network address it was last reached at, so your devices can find each other.</li>
             <li><strong>Settings.</strong> A few preferences needed before the vault is opened, such as the theme, are stored unencrypted.</li>
             <li><strong>Keep unlocked.</strong> If you turn this on, the key to your vault is held in the secure storage of your operating system.</li>
+            <li><strong>Windows logs.</strong> If the app crashes, technical details of the error are appended to <code>crash.log</code> in the app's data folder, and the installer's updates write <code>update.log</code>. Error details can include file paths on your computer. These files stay on your computer; nothing sends them anywhere.</li>
+            <li><strong>Web view data (Windows).</strong> The app draws its screens with Microsoft Edge WebView2, which keeps its own working files in the <code>webview</code> folder of the app's data folder.</li>
         </ul>
         <p>The developer cannot read your vault and cannot recover it. If you lose both your passphrase and your recovery key, the data cannot be restored.</p>
 
         <h2>When data leaves your device</h2>
         <ul>
-            <li><strong>Sync between your own devices.</strong> If you pair devices, they exchange your vault directly with each other over an end-to-end encrypted connection, on your local network or an address you enter. To find each other, Menin sends announcements on the local network. While a pairing code is on screen, the announcement includes your device name unencrypted. Others on the network can see that devices are communicating, but not your content.</li>
-            <li><strong>Claude access (desktop only, off by default).</strong> If you turn it on, an AI assistant you connect on that computer can read, and unless limited to read-only also change, content in your vault. What it reads is handled by the provider of that assistant (for example Anthropic) under their terms and privacy policy.</li>
-            <li><strong>Update checks (Windows only).</strong> Menin asks GitHub once a day whether a new version exists, and downloads it when you choose to. Nothing from your vault is sent, but GitHub receives your IP address and standard request details. You can turn the check off in Settings. On Android, updates are delivered by Google Play.</li>
+            <li><strong>Sync between your own devices.</strong> If you pair devices, they exchange your vault directly with each other over an end-to-end encrypted connection, on your local network or an address you enter. While sync is on, Menin listens for connections from your other devices and sends announcements on the local network so they can find each other. While a pairing code is on screen, the announcement includes your device name unencrypted. The device name starts out as your computer's name, which may identify you; you can change it. Others on the network can see that devices are communicating, but not your content.</li>
+            <li><strong>Claude access (desktop only, off by default).</strong> If you turn it on, an AI assistant you connect on that computer can read, and unless limited to read-only also change, content in your vault. The assistant connects through a service that only programs on the same computer can reach. What it reads is handled by the provider of that assistant (for example Anthropic) under their terms and privacy policy.</li>
+            <li><strong>Update checks (Windows installer only).</strong> Menin asks GitHub once a day whether a new version exists, and downloads it when you choose to. Nothing from your vault is sent, but GitHub receives your IP address and standard request details. You can turn the check off in Settings. Copies from the Microsoft Store make no such check; the Store updates them. On Android, updates are delivered by Google Play.</li>
             <li><strong>Exports, backups, sharing and links.</strong> Files go where you save or share them. A markdown export is <em>not encrypted</em>. Links you open from a note open in your browser or another app.</li>
         </ul>
 
@@ -43,7 +45,7 @@
         <p>Menin uses network permissions (internet access, network and Wi-Fi state, and Wi-Fi multicast) for syncing between your devices. It does not ask for your location, contacts, camera or microphone. Files and images are read only when you pick them. Android's cloud backup and device-to-device transfer are switched off for the app.</p>
 
         <h2>Third parties</h2>
-        <p>This website is hosted on GitHub Pages, and asks GitHub for the latest release to show the download link. GitHub may log your IP address; see the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>. The website sets no cookies and has no analytics. If you get the app from Google Play, Google handles your data under the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>, and may show the developer aggregated statistics and diagnostic reports that you have agreed to share with Google.</p>
+        <p>This website is hosted on GitHub Pages, and asks GitHub for the latest release to show the download link. GitHub may log your IP address; see the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>. The website sets no cookies and has no analytics. If you get the app from Google Play, Google handles your data under the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>, and may show the developer aggregated statistics and diagnostic reports that you have agreed to share with Google. If you get the app from the Microsoft Store, Microsoft handles your data under the <a href="https://privacy.microsoft.com/privacystatement">Microsoft Privacy Statement</a>, and may likewise show the developer aggregated usage and crash statistics.</p>
 
         <h2>Keeping and deleting data</h2>
         <p>Your data stays until you delete it. Deleted or changed notes can remain in the encrypted history of your vault. On Android, uninstalling the app removes its data from that device. On Windows, uninstalling keeps your vault; delete the folder <code>%LOCALAPPDATA%\Menin</code> to remove it. Copies on other paired devices, and files you exported or backed up, must be deleted separately. Because the developer holds none of your data, there is nothing to request or delete on the developer's side.</p>

@@ -1,22 +1,21 @@
 /* The app's "Ink" palette: ink on paper, one voice of colour. */
-@font-face { font-family: Inter; font-weight: 100 900; font-display: swap; src: url("fonts/inter-latin-wght-normal.woff2") format("woff2-variations"); }
-@font-face { font-family: "Source Serif 4"; font-weight: 200 900; font-display: swap; src: url("fonts/source-serif-4-latin-wght-normal.woff2") format("woff2-variations"); }
+@font-face { font-family: Inter; font-weight: 100 900; font-display: swap; src: url("fonts/inter-latin-opsz-normal.woff2") format("woff2-variations"); }
 
 :root {
     color-scheme: light dark;
-    --paper: #F4F2ED; --surface: #FBFAF7; --rule: #DDD9CF; --ink: #191815; --ink-2: #4A4740;
-    --accent: #3340A0; --on-accent: #FFFFFF;
+    --paper: #FBFBFD; --surface: #FFFFFF; --rule: #E4E4E9; --ink: #1D1D1F; --ink-2: #424245;
+    --accent: #3F4BB8; --on-accent: #FFFFFF;
 }
 @media (prefers-color-scheme: dark) {
-    :root { --paper: #121211; --surface: #1A1917; --rule: #2B2A27; --ink: #ECE9E2; --ink-2: #B9B5AB; --accent: #A9B2FF; --on-accent: #11132C; }
+    :root { --paper: #1C1C1E; --surface: #252527; --rule: #323235; --ink: #F5F5F7; --ink-2: #C7C7CC; --accent: #A5AEFF; --on-accent: #12142E; }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 Inter, system-ui, "Segoe UI", Roboto, sans-serif; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 -apple-system, BlinkMacSystemFont, Inter, system-ui, "Segoe UI", Roboto, sans-serif; }
 .wrap { max-width: 1040px; margin-inline: auto; padding-inline: 20px; }
 a { color: var(--accent); }
-h1, h2 { font-family: "Source Serif 4", Georgia, serif; font-weight: 500; line-height: 1.2; letter-spacing: -.015em; }
+h1, h2 { font-weight: 700; line-height: 1.15; letter-spacing: -.025em; }
 h1 { font-size: clamp(32px, 6vw, 54px); margin: 0 auto 16px; max-width: 18ch; }
 h2 { font-size: 26px; margin: 0 0 12px; }
 h3 { font-size: 17px; margin: 0; }
@@ -27,7 +26,7 @@ h3 { font-size: 17px; margin: 0; }
 
 .hero { text-align: center; padding-block: 48px 24px; }
 .lead { font-size: 18px; color: var(--ink-2); max-width: 56ch; margin: 0 auto 26px; }
-.button { display: inline-block; background: var(--accent); color: var(--on-accent); text-decoration: none; font-weight: 600; padding: 12px 22px; border-radius: 6px; }
+.button { display: inline-block; background: var(--accent); color: var(--on-accent); text-decoration: none; font-weight: 600; padding: 12px 22px; border-radius: 999px; }
 .button:hover { filter: brightness(1.08); }
 .button[aria-disabled="true"] { background: var(--rule); color: var(--ink-2); filter: none; }
 

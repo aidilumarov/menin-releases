@@ -20,7 +20,8 @@ export const playUrl = 'https://play.google.com/store/apps/details?id=app.menin.
 
 /** The release files people can download here, by platform. Android comes from Google Play. */
 export const downloads = {
-    windows: /^Menin-[\d.]+-windows-x64\.zip$/,
+    // The zip is how 0.2.0 shipped; later releases have the installer.
+    windows: /^Menin-[\d.]+-windows-x64(-setup\.exe|\.zip)$/,
 };
 
 export function findAsset(release, platform) {
