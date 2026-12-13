@@ -8,23 +8,31 @@
     <meta name="description" content="Notes, tasks and the areas of your life in one encrypted vault that syncs directly between your devices. For Windows and Android.">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="styles.css">
+    <script type="module" src="sky.js"></script>
     <script type="module" src="main.js"></script>
 </head>
 <body>
-    <header class="wrap top">
-        <a class="brand" href="./"><img src="favicon.svg" alt="" width="28" height="28">Menin</a>
-        <a href="#download">Download</a>
-    </header>
-
-    <main>
+    <div class="sky" data-sky="day" id="sky">
+        <div class="sky-glow"></div>
+        <svg class="ridges" viewBox="0 130 1440 310" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <path class="ridge-far" d="M0 292 C90 262 170 300 270 268 C380 232 440 190 560 214 C680 238 720 296 840 276 C960 256 1010 196 1130 214 C1250 232 1330 270 1440 244 V440 H0 Z" />
+            <path class="ridge-mid" d="M0 340 C110 314 210 350 330 326 C450 302 520 262 650 284 C780 306 830 352 960 336 C1090 320 1160 286 1270 298 C1350 306 1400 322 1440 316 V440 H0 Z" />
+            <path class="ridge-near" d="M0 392 C140 372 260 398 400 384 C540 370 610 350 750 366 C890 382 980 404 1120 390 C1240 378 1350 366 1440 376 V440 H0 Z" />
+        </svg>
+        <header class="wrap top">
+            <a class="brand" href="./"><img src="favicon.svg" alt="" width="30" height="30">Menin</a>
+            <nav class="nav"><a href="#download">Download</a></nav>
+        </header>
         <section class="wrap hero">
-            <h1>A private, encrypted second brain for your whole life.</h1>
+            <h1>A private, encrypted <b>second brain</b> for your whole life.</h1>
             <p class="lead">Areas of life, notes, tasks and habits in plain markdown, inside one encrypted vault. No server and no account.</p>
             <p><a id="primary" class="button" href="#download">Download Menin</a></p>
             <p id="primary-note" class="muted" role="status"></p>
         </section>
+    </div>
 
-        <figure class="wrap shot">
+    <main>
+        <figure class="wrap shot rise">
             <picture>
                 <source media="(max-width: 600px)" srcset="img/cockpit-phone-light.png">
                 <source media="(prefers-color-scheme: dark)" srcset="img/cockpit-desktop-dark.png">
@@ -33,10 +41,40 @@
         </figure>
 
         <section class="wrap features">
-            <div><h2>Know what needs you</h2><p>Every area gets an explainable health score from overdue tasks, open issues, habits and reviews. Neglected areas surface by themselves.</p></div>
-            <div><h2>Encrypted at rest</h2><p>Your notes live in one encrypted vault with a recovery key. Export plain markdown or an encrypted backup whenever you like.</p></div>
-            <div><h2>Syncs device to device</h2><p>Your devices talk to each other over an end-to-end encrypted channel. Concurrent edits merge, and history is kept.</p></div>
-            <div><h2>Works with Claude</h2><p>A built-in MCP server on the desktop lets Claude brief you, capture notes and tick tasks, when you switch it on.</p></div>
+            <div class="feature">
+                <span class="icon"><svg viewBox="0 0 24 24"><path d="M4.5 16.5a8.5 8.5 0 1 1 15 0"/><path d="M12 13.5 15.5 9"/><circle cx="12" cy="14" r="1.6"/></svg></span>
+                <h2>Know what needs you</h2><p>Every area gets an explainable health score from overdue tasks, open issues, habits and reviews. Neglected areas surface by themselves.</p>
+            </div>
+            <div class="feature">
+                <span class="icon"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="3"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg></span>
+                <h2>Encrypted at rest</h2><p>Your notes live in one encrypted vault with a recovery key. Export plain markdown or an encrypted backup whenever you like.</p>
+            </div>
+            <div class="feature">
+                <span class="icon"><svg viewBox="0 0 24 24"><path d="M19 8.5A7.5 7.5 0 0 0 5.6 7.2"/><path d="M5.5 3.8v3.7H9.2"/><path d="M5 15.5a7.5 7.5 0 0 0 13.4 1.3"/><path d="M18.5 20.2v-3.7h-3.7"/></svg></span>
+                <h2>Syncs device to device</h2><p>Your devices talk to each other over an end-to-end encrypted channel. Concurrent edits merge, and history is kept.</p>
+            </div>
+            <div class="feature">
+                <span class="icon"><svg viewBox="0 0 24 24"><path d="M12 4.5c.6 3.6 2.4 5.4 6 6-3.6.6-5.4 2.4-6 6-.6-3.6-2.4-5.4-6-6 3.6-.6 5.4-2.4 6-6Z"/><path d="M18.5 16.5c.2 1.3.8 1.9 2 2-1.2.2-1.8.8-2 2-.2-1.2-.8-1.8-2-2 1.2-.1 1.8-.7 2-2Z"/></svg></span>
+                <h2>Works with Claude</h2><p>A built-in MCP server on the desktop lets Claude brief you, capture notes and tick tasks, when you switch it on.</p>
+            </div>
+        </section>
+
+        <section class="wrap status">
+            <div>
+                <h2>Plain words, not a dashboard of red</h2>
+                <p>Each area says how it is going in one word and a ring, so colour is never the only signal. Open issues and overdue tasks count; a paused area stays quiet instead of nagging.</p>
+                <div class="pills">
+                    <span class="pill" data-tone="good"><i></i>On track</span>
+                    <span class="pill" data-tone="warn"><i></i>Slipping</span>
+                    <span class="pill" data-tone="bad"><i></i>Needs you</span>
+                    <span class="pill" data-tone="quiet"><i></i>Quiet</span>
+                </div>
+            </div>
+            <div class="rings" aria-hidden="true">
+                <div class="ring" data-tone="good">93<svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="44"/><circle class="bar" cx="50" cy="50" r="44" stroke-dasharray="257 277"/></svg></div>
+                <div class="ring" data-tone="warn">71<svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="44"/><circle class="bar" cx="50" cy="50" r="44" stroke-dasharray="196 277"/></svg></div>
+                <div class="ring" data-tone="bad">52<svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="44"/><circle class="bar" cx="50" cy="50" r="44" stroke-dasharray="144 277"/></svg></div>
+            </div>
         </section>
 
         <section class="wrap" id="download">
@@ -45,8 +83,12 @@
                 <article class="card" data-platform="windows">
                     <h3>Windows <span class="badge">Your device</span></h3>
                     <p class="muted meta">Windows 10 or 11, 64-bit</p>
-                    <a class="button get" href="https://github.com/aidilumarov/menin-releases/releases/latest">Download</a>
+                    <div class="actions">
+                        <a class="button get" href="https://github.com/aidilumarov/menin-releases/releases/latest">Download installer (.exe)</a>
+                        <a class="button alt store" href="https://apps.microsoft.com/detail/9NPK60H5KQ03">Get it from Microsoft</a>
+                    </div>
                     <p class="muted hash" hidden>SHA-256: <code></code></p>
+                    <p class="muted">The Microsoft Store version updates itself and shows no warning. The installer is the same app, for people who prefer a direct download.</p>
                     <ol>
                         <li>Run the downloaded setup. No administrator rights are needed.</li>
                         <li>Menin is not code-signed yet, so your browser or Windows may warn you. In Windows, choose <b>More info</b>, then <b>Run anyway</b>.</li>
@@ -56,14 +98,17 @@
                 <article class="card" data-platform="android">
                     <h3>Android <span class="badge">Your device</span></h3>
                     <p class="muted meta">Android 7 or newer</p>
-                    <a class="button get" href="https://github.com/aidilumarov/menin-releases/releases/latest">Download APK</a>
+                    <div class="actions">
+                        <a class="button get" href="https://github.com/aidilumarov/menin-releases/releases/latest">Download APK</a>
+                        <a class="button alt play" href="https://play.google.com/store/apps/details?id=app.menin.client" hidden>Get it on Google Play</a>
+                    </div>
                     <p class="muted hash" hidden>SHA-256: <code></code></p>
                     <p class="muted cert" hidden>Signing certificate SHA-256: <code class="fp"></code>Check it with <code>apksigner verify --print-certs Menin.apk</code> (Android SDK build-tools) before installing.</p>
                     <ol>
                         <li>Open the downloaded file. Android may ask you to allow installs from your browser or file manager: allow it for this one install.</li>
                         <li>Choose <b>Install</b>. An APK does not update itself: download the new one to update.</li>
                     </ol>
-                    <p class="muted play" hidden>Prefer automatic updates? <a href="https://play.google.com/store/apps/details?id=app.menin.client">Get it on Google Play</a>. Keep to one source: the two are signed with different keys, so switching means uninstalling first.</p>
+                    <p class="muted play-note" hidden>Prefer automatic updates? <a href="https://play.google.com/store/apps/details?id=app.menin.client">Get it on Google Play</a>. Keep to one source: the two are signed with different keys, so switching means uninstalling first.</p>
                 </article>
                 <article class="card">
                     <h3>macOS and iPad</h3>
@@ -75,13 +120,17 @@
         </section>
 
         <figure class="wrap shot">
-            <img src="img/notes-editor.png" alt="The Menin note editor" loading="lazy">
+            <picture>
+                <source media="(prefers-color-scheme: dark)" srcset="img/notes-editor-dark.png">
+                <img src="img/notes-editor.png" alt="The Menin note editor" loading="lazy">
+            </picture>
+            <figcaption class="muted">Notes are plain markdown, linked with [[wikilinks]], with tasks and tables inline.</figcaption>
         </figure>
     </main>
 
     <footer class="wrap muted">
         <p><a href="privacy.html">Privacy policy</a></p>
-        <p>Menin. Font: Inter (<a href="fonts/OFL-Inter.txt">SIL OFL</a>).</p>
+        <p>Menin. Fonts: Manrope (<a href="fonts/OFL-Manrope.txt">SIL OFL</a>) and Inter (<a href="fonts/OFL-Inter.txt">SIL OFL</a>).</p>
     </footer>
 </body>
 </html>

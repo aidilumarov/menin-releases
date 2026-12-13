@@ -14,6 +14,14 @@ export function detectPlatform({ userAgent = '', maxTouchPoints = 0 } = {}) {
     return 'unknown';
 }
 
+/** The sky behind the page for a local hour (0-23); the same hours as the app's cockpit. */
+export function skyAt(hour) {
+    if (hour >= 5 && hour <= 7) return 'dawn';
+    if (hour >= 8 && hour <= 16) return 'day';
+    if (hour >= 17 && hour <= 19) return 'dusk';
+    return 'night';
+}
+
 /** Set to true once the Google Play listing is publicly visible; the page cannot find that out itself. */
 export const playListed = false;
 export const playUrl = 'https://play.google.com/store/apps/details?id=app.menin.client';

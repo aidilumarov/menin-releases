@@ -8,16 +8,27 @@
     <meta name="description" content="What the Menin app and this website do with your data.">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="styles.css">
+    <script type="module" src="sky.js"></script>
 </head>
 <body>
-    <header class="wrap top">
-        <a class="brand" href="./"><img src="favicon.svg" alt="" width="28" height="28">Menin</a>
-        <a href="./#download">Download</a>
-    </header>
+    <div class="sky slim" data-sky="day" id="sky">
+        <div class="sky-glow"></div>
+        <svg class="ridges" viewBox="0 130 1440 310" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <path class="ridge-far" d="M0 292 C90 262 170 300 270 268 C380 232 440 190 560 214 C680 238 720 296 840 276 C960 256 1010 196 1130 214 C1250 232 1330 270 1440 244 V440 H0 Z" />
+            <path class="ridge-mid" d="M0 340 C110 314 210 350 330 326 C450 302 520 262 650 284 C780 306 830 352 960 336 C1090 320 1160 286 1270 298 C1350 306 1400 322 1440 316 V440 H0 Z" />
+            <path class="ridge-near" d="M0 392 C140 372 260 398 400 384 C540 370 610 350 750 366 C890 382 980 404 1120 390 C1240 378 1350 366 1440 376 V440 H0 Z" />
+        </svg>
+        <header class="wrap top">
+            <a class="brand" href="./"><img src="favicon.svg" alt="" width="30" height="30">Menin</a>
+            <nav class="nav"><a href="./#download">Download</a></nav>
+        </header>
+        <div class="wrap">
+            <h1>Privacy policy</h1>
+            <p class="muted">For the Menin app (Android, package <code>app.menin.client</code>, and Windows) and this website. Effective 8 December 2026.</p>
+        </div>
+    </div>
 
-    <main class="wrap prose">
-        <h1>Privacy policy</h1>
-        <p class="muted">For the Menin app (Android, package <code>app.menin.client</code>, and Windows) and this website. Effective 8 December 2026.</p>
+    <main class="wrap prose over">
 
         <h2>In short</h2>
         <p>The developer of Menin does not collect, receive, sell or share your personal data. Menin has no account, no server of its own, no advertising, no analytics and no crash reporting. What you write stays on your devices unless you send it somewhere yourself.</p>

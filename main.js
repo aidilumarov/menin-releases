@@ -17,9 +17,10 @@ const note = document.getElementById('primary-note');
 document.querySelector(`[data-platform="${platform}"]`)?.classList.add('yours');
 
 if (playListed) {
-    const play = document.querySelector('[data-platform="android"] .play');
-    play.querySelector('a').href = playUrl;
-    play.hidden = false;
+    for (const el of document.querySelectorAll('[data-platform="android"] .play, [data-platform="android"] .play-note')) {
+        el.hidden = false;
+        (el.matches('a') ? el : el.querySelector('a')).href = playUrl;
+    }
 }
 
 // Say what we can before the network answers.
