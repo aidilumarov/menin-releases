@@ -34,6 +34,7 @@
     <main>
         <figure class="wrap shot rise">
             <picture>
+                <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="img/cockpit-phone-dark.png">
                 <source media="(max-width: 600px)" srcset="img/cockpit-phone-light.png">
                 <source media="(prefers-color-scheme: dark)" srcset="img/cockpit-desktop-dark.png">
                 <img src="img/cockpit-desktop-light.png" alt="The Menin cockpit: how each area of life is going and what to do today">
@@ -121,8 +122,10 @@
 
         <figure class="wrap shot">
             <picture>
+                <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="img/notes-editor-phone-dark.png">
+                <source media="(max-width: 600px)" srcset="img/notes-editor-phone.png">
                 <source media="(prefers-color-scheme: dark)" srcset="img/notes-editor-dark.png">
-                <img src="img/notes-editor.png" alt="The Menin note editor" loading="lazy">
+                <img src="img/notes-editor.png" alt="A sample training plan in Menin with linked notes, a checklist and a table of weekly targets" loading="lazy">
             </picture>
             <figcaption class="muted">Notes are plain markdown, linked with [[wikilinks]], with tasks and tables inline.</figcaption>
         </figure>

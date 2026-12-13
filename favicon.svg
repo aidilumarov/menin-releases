@@ -1,15 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <defs>
-    <linearGradient id="plate" x1="0" y1="0" x2="0.35" y2="1">
-      <stop offset="0" stop-color="#4450b8" />
-      <stop offset="1" stop-color="#161a3d" />
-    </linearGradient>
-    <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#8fe6c4" />
-      <stop offset="0.5" stop-color="#e4fff3" />
-      <stop offset="1" stop-color="#8fe6c4" />
+    <linearGradient id="plate" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0" stop-color="#23638D" />
+      <stop offset="1" stop-color="#09223D" />
     </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="15" fill="url(#plate)" />
-  <path d="M11 43h4.6L22.8 23.1C23.6 20.9 26.2 20.7 27.2 22.8L32 32.6L36.8 22.8C37.8 20.7 40.4 20.9 41.2 23.1L48.4 43H53" fill="none" stroke="url(#line)" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round" />
+  <rect width="64" height="64" rx="16" fill="url(#plate)" />
+  <path fill="#49A9DF" d="M23 21 26 19 35 35 30 43 21 26Z" />
+  <path fill="#F4FCFF" d="M8 46 19 19Q22 12 26 19L27 20.8 19 43Q18 46 15 46Z" />
+  <path fill="#64BFF5" d="M39 22 45 19 56 46H49Q46 46 45 43L39 27Z" />
+  <path fill="#A1F4E0" d="M27.5 38.5 38 19Q42 12 45 19L46 21.45 34 43Q32 47 30 43Z" />
 </svg>
